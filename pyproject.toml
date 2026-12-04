@@ -1,0 +1,24 @@
+[project]
+name = "chemrar-patent-app"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "certifi",
+    "jsonschema>=4.23,<5",
+    "networkx>=3.7,<4",
+    "openpyxl>=3.1,<4",
+    "pymupdf>=1.25,<2",
+    "python-docx>=1.1,<2",
+    "rdkit==2025.9.4",
+    "streamlit>=1.42,<2",
+    "streamlit-ketcher==0.0.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3,<9",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

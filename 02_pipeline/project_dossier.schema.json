@@ -1,0 +1,1390 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:patent-pipeline:project-dossier:2.0",
+  "title": "Project Dossier v2",
+  "description": "Generic small-molecule patent drafting input. Null is unknown; source evidence and editorial approval are independent. Cross-reference and chemistry checks are external.",
+  "type": "object",
+  "properties": {
+    "generated_formula_set": {"type": "object", "properties": {
+      "formula_ids": {"type": "array", "items": {"type": "string"}, "minItems": 2, "uniqueItems": true},
+      "covered_count": {"type": "integer", "minimum": 1},
+      "input_count": {"type": "integer", "minimum": 1},
+      "status": {"enum": ["proposed", "approved"]}
+    }, "required": ["formula_ids", "covered_count", "input_count", "status"], "additionalProperties": false},
+    "schema_version": {
+      "const": "2.0"
+    },
+    "dossier_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "project_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$"
+    },
+    "source_registry": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/source"
+      }
+    },
+    "compound_registry": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/compound"
+      }
+    },
+    "structure_assets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/asset"
+      }
+    },
+    "synthetic_routes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/route"
+      }
+    },
+    "intermediates": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/intermediate"
+      }
+    },
+    "characterisation": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/characterisation"
+      }
+    },
+    "assay_protocols": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/assay"
+      }
+    },
+    "assay_results": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/result"
+      }
+    },
+    "scaffold_analysis": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "not_run",
+            "proposed",
+            "verified"
+          ]
+        },
+        "method": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "output": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/locator"
+          }
+        }
+      },
+      "required": [
+        "status",
+        "method",
+        "output",
+        "sources"
+      ],
+      "additionalProperties": false
+    },
+    "markush_candidates": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/formula"
+      }
+    },
+    "approved_scope": {
+      "type": "object",
+      "properties": {
+        "selected_formula_ids": {"type":"array", "items":{"type":"string"}, "minItems":2, "uniqueItems":true},
+        "selected_formula_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "enum": [
+            "pending",
+            "approved",
+            "species_only_approved"
+          ]
+        },
+        "approved_species_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$"
+          }
+        },
+        "claim_categories": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "jurisdiction_profile": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/locator"
+          }
+        }
+      },
+      "required": [
+        "selected_formula_id",
+        "status",
+        "approved_species_ids",
+        "claim_categories",
+        "jurisdiction_profile",
+        "sources"
+      ],
+      "additionalProperties": false
+    },
+    "proposed_uses": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/use"
+      }
+    },
+    "disclosure_policy": {
+      "type": "object",
+      "properties": {
+        "activity_representation": {
+          "enum": [
+            "numeric",
+            "categories",
+            "both",
+            "pending"
+          ]
+        },
+        "approval_status": {
+          "enum": [
+            "proposed",
+            "approved"
+          ]
+        },
+        "allow_exact_values_in_patent": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "category_rules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/category_rule"
+          }
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "activity_representation",
+        "approval_status",
+        "allow_exact_values_in_patent",
+        "category_rules",
+        "notes"
+      ],
+      "additionalProperties": false
+    },
+    "validation_report": {
+      "type": "object",
+      "properties": {
+        "checks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/check"
+          }
+        },
+        "issues": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/issue"
+          }
+        }
+      },
+      "required": [
+        "checks",
+        "issues"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "dossier_version",
+    "project_id",
+    "source_registry",
+    "compound_registry",
+    "structure_assets",
+    "synthetic_routes",
+    "intermediates",
+    "characterisation",
+    "assay_protocols",
+    "assay_results",
+    "scaffold_analysis",
+    "markush_candidates",
+    "approved_scope",
+    "proposed_uses",
+    "disclosure_policy",
+    "validation_report"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "locator": {
+      "type": "object",
+      "properties": {
+        "source_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$"
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "source_id",
+        "locator"
+      ],
+      "additionalProperties": false
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$"
+        },
+        "filename": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "role": {
+          "enum": [
+            "primary",
+            "author_correction",
+            "scope_decision",
+            "style_reference",
+            "evaluation_only"
+          ]
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "filename",
+        "sha256",
+        "role",
+        "notes"
+      ],
+      "additionalProperties": false
+    },
+    "asset": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$"
+        },
+        "kind": {
+          "enum": [
+            "structure",
+            "scheme",
+            "formula",
+            "table"
+          ]
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "format": {
+          "type": "string",
+          "minLength": 1
+        },
+        "subject_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$"
+          }
+        },
+        "verification": {
+          "enum": [
+            "machine_generated",
+            "source_extracted",
+            "verified",
+            "unverified"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/locator"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "path",
+        "format",
+        "subject_ids",
+        "verification",
+        "sources"
+      ],
+      "additionalProperties": false
+    },
+    "compound": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$"
+        },
+        "compound_no": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "smiles": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "inchikey": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "molecular_formula": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "structure_asset_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "role": {
+          "enum": [
+            "candidate",
+            "reference",
+            "comparator",
+            "unknown"
+          ]
+        },
+        "form": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "synthesis_status": {
+          "enum": [
+            "documented",
+            "not_documented",
+            "explicitly_not_prepared",
+            "unresolved"
+          ]
+        },
+        "characterisation_status": {
+          "enum": [
+            "reported",
+            "not_reported",
+            "unresolved"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/locator"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "compound_no",
+        "aliases",
+        "smiles",
+        "inchikey",
+        "molecular_formula",
+        "structure_asset_id",
+        "role",
+        "form",
+        "synthesis_status",
+        "characterisation_status",
+        "sources"
+      ],
+      "additionalProperties": false
+    },
+    "raw_paragraph": {
+      "type": "object",
+      "properties": {
+        "locator": {
+          "$ref": "#/$defs/locator"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "locator",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "quantity": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "qualifier": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "raw_text": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "label",
+        "value",
+        "unit",
+        "qualifier",
+        "raw_text"
+      ],
+      "additionalProperties": false
+    },
+    "step": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$"
+        },
+        "input_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$"
+          }
+        },
+        "product_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reagents": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/quantity"
+          }
+        },
+        "solvents": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/quantity"
+          }
+        },
+        "conditions": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "workup": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "purification": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "isolated_mass": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/quantity"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "yield_percent": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "raw_text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/locator"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "input_ids",
+        "product_id",
+        "reagents",
+        "solvents",
+        "conditions",
+        "workup",
+        "purification",
+        "isolated_mass",
+        "yield_percent",
+        "raw_text",
+        "sources"
+      ],
+      "additionalProperties": false
+    },
+    "route": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$"
+        },
+        "compound_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$"
+        },
+        "status": {
+          "enum": [
+            "documented_raw",
+            "structured_pending_review",
+            "verified",
+            "planned"
+          ]
+        },
+        "raw_paragraphs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/raw_paragraph"
+          }
+        },
+        "scheme_asset_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$"
+          }
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/step"
+          }
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/locator"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "compound_id",
+        "status",
+        "raw_paragraphs",
+        "scheme_asset_ids",
+        "steps",
+        "sources"
+      ],
+      "additionalProperties": false
+    },
+    "intermediate": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "smiles": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "asset_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "route_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$"
+          }
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/step"
+          }
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/locator"
+          }
+        },
+        "status": {
+          "enum": [
+            "proposed",
+            "verified"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "smiles",
+        "asset_id",
+        "route_ids",
+        "steps",
+        "sources",
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "characterisation": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$"
+        },
+        "subject_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$"
+        },
+        "method": {
+          "enum": [
+            "LCMS",
+            "NMR",
+            "HPLC",
+            "MS",
+            "other"
+          ]
+        },
+        "raw_text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "parsed_fields": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "status": {
+          "enum": [
+            "reported_raw",
+            "parsed_pending_review",
+            "verified"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/locator"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "subject_id",
+        "method",
+        "raw_text",
+        "parsed_fields",
+        "status",
+        "sources"
+      ],
+      "additionalProperties": false
+    },
+    "assay": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "system": {
+          "type": "string",
+          "minLength": 1
+        },
+        "endpoint": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "raw_paragraphs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/raw_paragraph"
+          }
+        },
+        "parameters": {
+          "type": "object"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/locator"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "system",
+        "endpoint",
+        "unit",
+        "raw_paragraphs",
+        "parameters",
+        "sources"
+      ],
+      "additionalProperties": false
+    },
+    "result": {
+      "type": "object",
+      "properties": {
+        "measurement_context": {"type": "object"},
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$"
+        },
+        "compound_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$"
+        },
+        "assay_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$"
+        },
+        "batch_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "enum": [
+            "reported",
+            "not_reported",
+            "not_tested",
+            "not_determined",
+            "below_quantification",
+            "conflicting"
+          ]
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "qualifier": {
+          "enum": [
+            "=",
+            "<",
+            "<=",
+            ">",
+            ">=",
+            "interval",
+            null
+          ]
+        },
+        "upper_value": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "category": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence_origin": {"enum": ["literature"]},
+        "raw_value": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "replicates": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "uncertainty": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/locator"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "compound_id",
+        "assay_id",
+        "batch_id",
+        "status",
+        "value",
+        "qualifier",
+        "upper_value",
+        "unit",
+        "category",
+        "raw_value",
+        "replicates",
+        "uncertainty",
+        "sources"
+      ],
+      "additionalProperties": false
+    },
+    "bin": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "lower": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "upper": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "lower_inclusive": {
+          "type": "boolean"
+        },
+        "upper_inclusive": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "label",
+        "lower",
+        "upper",
+        "lower_inclusive",
+        "upper_inclusive"
+      ],
+      "additionalProperties": false
+    },
+    "category_rule": {
+      "type": "object",
+      "properties": {
+        "assay_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bins": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/bin"
+          }
+        },
+        "status": {
+          "enum": [
+            "proposed",
+            "approved"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/locator"
+          }
+        }
+      },
+      "required": [
+        "assay_id",
+        "unit",
+        "bins",
+        "status",
+        "sources"
+      ],
+      "additionalProperties": false
+    },
+    "formula": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$"
+        },
+        "asset_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "scaffold_smarts": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "variable_dictionary": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "symbol": {
+                "type": "string",
+                "minLength": 1
+              },
+              "attachment": {
+                "type": "string",
+                "minLength": 1
+              },
+              "domain": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "constraints": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "kind": {
+                "enum": [
+                  "substituent",
+                  "ring",
+                  "linker",
+                  "repeat",
+                  "atom",
+                  "bond",
+                  "position",
+                  "nested"
+                ]
+              },
+              "structures": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "label": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "smiles": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "attachment_labels": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  },
+                  "required": [
+                    "label",
+                    "smiles"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "symbol",
+              "attachment",
+              "domain",
+              "constraints"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "joint_constraints": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "coverage": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "compound_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$"
+              },
+              "membership": {
+                "enum": [
+                  "verified_in",
+                  "verified_out",
+                  "tentative_in",
+                  "tentative_out",
+                  "unresolved"
+                ]
+              },
+              "basis": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "compound_id",
+              "membership",
+              "basis"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "additional_combinations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "status": {
+          "enum": [
+            "proposed",
+            "approved",
+            "rejected"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/locator"
+          }
+        },
+        "designation": {
+          "type": "string",
+          "pattern": "^Formula \\([IVXLCDM]+\\)$"
+        },
+        "combination_table": {
+          "type": "object",
+          "properties": {
+            "symbols": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "required": [
+            "symbols",
+            "rows"
+          ],
+          "additionalProperties": false
+        },
+        "embodiments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "variable_dictionary": {
+                "$ref": "#/$defs/formula/properties/variable_dictionary"
+              },
+              "joint_constraints": {
+                "$ref": "#/$defs/formula/properties/joint_constraints"
+              },
+              "coverage": {
+                "$ref": "#/$defs/formula/properties/coverage"
+              },
+              "combination_table": {
+                "$ref": "#/$defs/formula/properties/combination_table"
+              },
+              "designation": {
+                "type": "string",
+                "pattern": "^Formula \\([IVXLCDM]+[a-z]\\)$"
+              },
+              "restricted_symbol": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "variable_dictionary",
+              "joint_constraints",
+              "coverage",
+              "designation",
+              "restricted_symbol"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "id",
+        "asset_id",
+        "scaffold_smarts",
+        "variable_dictionary",
+        "joint_constraints",
+        "coverage",
+        "additional_combinations",
+        "status",
+        "sources"
+      ],
+      "additionalProperties": false
+    },
+    "issue": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$"
+        },
+        "severity": {
+          "enum": [
+            "info",
+            "warning",
+            "blocking"
+          ]
+        },
+        "issue": {
+          "type": "string",
+          "minLength": 1
+        },
+        "affected_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$"
+          }
+        },
+        "required_action": {
+          "type": "string",
+          "minLength": 1
+        },
+        "affected_sections": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "EXAMPLES",
+              "DETAILED DESCRIPTION",
+              "CLAIMS",
+              "SUMMARY"
+            ]
+          }
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/locator"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "severity",
+        "issue",
+        "affected_ids",
+        "required_action",
+        "affected_sections",
+        "sources"
+      ],
+      "additionalProperties": false
+    },
+    "use": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "inventor_proposed",
+            "approved",
+            "unconfirmed"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/locator"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "description",
+        "status",
+        "sources"
+      ],
+      "additionalProperties": false
+    },
+    "check": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "pass",
+            "fail",
+            "not_run",
+            "partial"
+          ]
+        },
+        "details": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "name",
+        "status",
+        "details"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
